@@ -46,16 +46,6 @@ public class ShipCanonHandler : BaseCanonHandler
         if (canonArrangement.AreCanonsReloading(this))
             return;
 
-        ////Shell Direction
-        //Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
-        //Ray ray = Camera.main.ScreenPointToRay(mouseScreenPos);
-
-        //dir = Vector3.zero;
-
-        //if (Physics.Raycast(ray, out RaycastHit hit, 100f, waterLayer))
-        //{
-        //    dir = hit.point - transform.position;
-        //}
         Invoke(nameof(DoTheActualShooting), (index%3) * 0.1f);
     }
 
@@ -64,10 +54,8 @@ public class ShipCanonHandler : BaseCanonHandler
         ShootBasedOnCanonType();
         OnShootAction?.Invoke(CanonType, 1, recoilForce, -shootPoint.forward);
 
-        if (muzzleFlashParticleSystem != null)
-        {
-            Instantiate(muzzleFlashParticleSystem, shootPoint.position, Quaternion.identity);
-        }
+        Spawner.Spawn(muzzleFlashParticleSystem, shootPoint.position, Quaternion.identity);
+
         StartReload();
     }
     void StartReload()
@@ -142,31 +130,26 @@ public class ShipCanonHandler : BaseCanonHandler
             GameObject temp_GO;
             CanonBallHandler temp_CanonBall;
 
-            temp_GO = Instantiate(canonBallPrefabs[CanonType], shootPoint.position, Quaternion.identity);
+            temp_GO = Spawner.Spawn(canonBallPrefabs[CanonType], shootPoint.position, Quaternion.identity);
             temp_CanonBall = temp_GO.GetComponent<CanonBallHandler>();
             temp_CanonBall.Initialize(transform.root.gameObject, aditionalattackPowerCoef);
+            
+            temp_GO.GetComponent<Rigidbody>().linearVelocity = Vector2.zero;
             temp_GO.GetComponent<Rigidbody>().AddForce(shootPoint.forward * temp_CanonBall.shootForce, ForceMode.Impulse);
         }
+        
+        PlayCanonSound(CanonType);
+        
         switch (CanonType)
         {
-            case ShipMovementHandler.CanonType.Normal:
-
-                PlayCanonSound(ShipMovementHandler.CanonType.Normal);
-                break;
-            case ShipMovementHandler.CanonType.Fire:
-                PlayCanonSound(ShipMovementHandler.CanonType.Fire);
-                break;
-            case ShipMovementHandler.CanonType.Ice:
-                PlayCanonSound(ShipMovementHandler.CanonType.Ice);
-                break;
             case ShipMovementHandler.CanonType.Shotgun:
-                PlayCanonSound(ShipMovementHandler.CanonType.Shotgun);
                 for (int i = 0; i < 3; i++)
                 {
-                    GameObject shotgunCanon = Instantiate(canonBallPrefabs[CanonType], shootPoint.position, Quaternion.identity);
+                    GameObject shotgunCanon = Spawner.Spawn(canonBallPrefabs[CanonType], shootPoint.position, Quaternion.identity);
                     Vector3 shootDir = shootPoint.forward + new Vector3(UnityEngine.Random.Range(-0.1f, 0.1f), UnityEngine.Random.Range(-0.1f, 0.1f), UnityEngine.Random.Range(-0.1f, 0.1f));
                     CanonBallHandler shotgunCanonHandler = shotgunCanon.GetComponent<CanonBallHandler>();
                     shotgunCanonHandler.Initialize(transform.root.gameObject, aditionalattackPowerCoef);
+                    shotgunCanon.GetComponent<Rigidbody>().linearVelocity = Vector2.zero;
                     shotgunCanon.GetComponent<Rigidbody>().AddForce(shootDir * shotgunCanonHandler.shootForce, ForceMode.Impulse);
 
                 }

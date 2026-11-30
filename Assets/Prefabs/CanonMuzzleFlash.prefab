@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4250347331195703035}
-  - component: {fileID: 856855263126086538}
+  - component: {fileID: -3524434249218502117}
   m_Layer: 0
   m_Name: CanonMuzzleFlash
   m_TagString: Untagged
@@ -34,7 +34,7 @@ Transform:
   - {fileID: 6960899407612477990}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &856855263126086538
+--- !u!114 &-3524434249218502117
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,11 +43,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 412711758968639475}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a27d08d90d72b6f46aec50407e480faf, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c6c0641b60c96f49b19d90848145bab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Destroyer
-  DestroyEffect: {fileID: 0}
-  timer: 3
+  m_EditorClassIdentifier: Assembly-CSharp::Despawner
+  delay: 1.5
 --- !u!1 &3894054018045518227
 GameObject:
   m_ObjectHideFlags: 0

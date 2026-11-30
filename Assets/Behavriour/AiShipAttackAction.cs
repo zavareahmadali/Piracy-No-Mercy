@@ -12,7 +12,6 @@ public partial class AiShipAttackAction : Action
     [SerializeReference] public BlackboardVariable<ShipMovementHandler> Player;
     [SerializeReference] public BlackboardVariable<float> RotSpeed;
     [SerializeReference] public BlackboardVariable<float> CanonAccuracy;
-    private Rigidbody agentRB;
     protected override Status OnStart()
     {
         Agent.Value.FireAt(Player.Value.transform.position);
@@ -22,9 +21,6 @@ public partial class AiShipAttackAction : Action
     protected override Status OnUpdate()
     {
             return Status.Success;
-
-        
-        
     }
 
     protected override void OnEnd()

@@ -1,17 +1,22 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI.Table;
 
 public class AudioHandler : MonoBehaviour
 {
     private Dictionary<SFXType, AudioSource> audioSources;
-
+    [SerializeField] private bool playOnStart;
     [Header("Sound Clips")]
     [SerializeField] private Dictionary<SFXType, AudioClip[]> audioClips;
 
     private void Start()
     {
         InitializeAudioSources();
+        if (playOnStart)
+        {
+            PlaySFX(audioClips.Keys.First());
+        }
     }
     public void PlaySFX(SFXType type)
     {

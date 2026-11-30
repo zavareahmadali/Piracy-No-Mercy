@@ -18,6 +18,7 @@ public class MineHandler : MonoBehaviour, IDamagable
     IEnumerator Start()
     {
         rb = GetComponent<Rigidbody>();
+        isGoingToExplode = false;
         if (isBossMine)
         {
             yield return new WaitForSeconds(armingDuration);
@@ -59,18 +60,9 @@ public class MineHandler : MonoBehaviour, IDamagable
             }
         }
 
-        GameObject explosionEffect = Instantiate(ExplosionEffect, transform.position, Quaternion.identity);
-        if (explosionEffect.TryGetComponent<AudioHandler>(out AudioHandler audioH))
-        {
-            audioH.PlaySFX(SFXType.Explosion); 
-        }
-        Destroy(gameObject);
-    }
+        Spawner.Spawn(ExplosionEffect, transform.position, Quaternion.identity);
 
-    private IEnumerator ExplodeAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        OnExplode();
+        Destroy(gameObject);
     }
 
     private IEnumerator Blink()

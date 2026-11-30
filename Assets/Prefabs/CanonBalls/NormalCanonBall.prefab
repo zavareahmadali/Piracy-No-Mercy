@@ -80,13 +80,13 @@ PrefabInstance:
       addedObject: {fileID: 1218332690985971092}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b41dc19753cae1e4995bd2ea2495c315, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3725013231146894776}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b41dc19753cae1e4995bd2ea2495c315, type: 3}
-      insertIndex: -1
       addedObject: {fileID: -6606284848392776316}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b41dc19753cae1e4995bd2ea2495c315, type: 3}
       insertIndex: -1
       addedObject: {fileID: 709455921621869434}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b41dc19753cae1e4995bd2ea2495c315, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4555758080521989524}
   m_SourcePrefab: {fileID: 100100000, guid: b41dc19753cae1e4995bd2ea2495c315, type: 3}
 --- !u!1 &9001006692184500507 stripped
 GameObject:
@@ -141,20 +141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3725013231146894776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9001006692184500507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a27d08d90d72b6f46aec50407e480faf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  DestroyEffect: {fileID: 0}
-  timer: 5
 --- !u!114 &-6606284848392776316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,7 +157,7 @@ MonoBehaviour:
   attackPower: 1
   shootForce: 50
   reloadTime: 1
-  HitEffect: {fileID: 6823302871133167919, guid: 3138a83bedbd6ad4481ba0b061da2eb6, type: 3}
+  HitEffect: {fileID: 6823302871133167919, guid: c560b451a737dc744b8e4603885d4b8b, type: 3}
 --- !u!96 &709455921621869434
 TrailRenderer:
   serializedVersion: 4
@@ -291,3 +277,16 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &4555758080521989524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9001006692184500507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6c0641b60c96f49b19d90848145bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Despawner
+  delay: 5

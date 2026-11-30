@@ -13,15 +13,24 @@ public partial class SimpleNavigateAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Target2;
     [SerializeReference] public BlackboardVariable<float> Distance;
     private NavMeshAgent target1NavMeshAgent;
+    private float timer;
+    private float frequency;
     protected override Status OnStart()
     {
         target1NavMeshAgent = Target1.Value.GetComponent<NavMeshAgent>();
+        frequency = 0.1f;
+        timer = frequency;
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        target1NavMeshAgent.SetDestination(Target2.Value.transform.position);
+        if (timer <= 0)
+        {
+            ChangeDestination();
+            timer = frequency;
+        }
+        timer -= Time.deltaTime;
 
         if (Vector3.Distance(Target1.Value.transform.position, Target2.Value.transform.position) > Distance.Value)
         {
@@ -34,6 +43,11 @@ public partial class SimpleNavigateAction : Action
         
     }
 
+
+    private void ChangeDestination()
+    {
+        target1NavMeshAgent.SetDestination(Target2.Value.transform.position);
+    }
     protected override void OnEnd()
     {
     }

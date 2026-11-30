@@ -17,6 +17,6 @@ MonoBehaviour:
   - type: 0
     amount: 10
   - type: 1
-    amount: 2
-  - type: 3
     amount: 10
+  - type: 3
+    amount: 40

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4596544553357837919}
   - component: {fileID: 3005581896905022112}
   - component: {fileID: -4525237141780386114}
-  - component: {fileID: -154956000744215255}
+  - component: {fileID: 1586640090553647174}
   m_Layer: 0
   m_Name: Explosion
   m_TagString: Untagged
@@ -2437,11 +2437,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e46d2a47b759fd428bb330b2f02056e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioHandler
+  playOnStart: 1
   audioClips:
   - key: 4
     value:
     - {fileID: 8300000, guid: 20d6a38fe37238e44a6f560546d2eaf0, type: 3}
---- !u!114 &-154956000744215255
+--- !u!114 &1586640090553647174
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2450,11 +2451,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 358637981425055526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a27d08d90d72b6f46aec50407e480faf, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c6c0641b60c96f49b19d90848145bab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Destroyer
-  DestroyEffect: {fileID: 0}
-  timer: 3
+  m_EditorClassIdentifier: '::'
+  delay: 3
 --- !u!1 &2098849405670683593
 GameObject:
   m_ObjectHideFlags: 0

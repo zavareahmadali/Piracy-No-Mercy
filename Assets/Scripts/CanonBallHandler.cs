@@ -13,7 +13,7 @@ public class CanonBallHandler : MonoBehaviour
     public GameObject HitEffect;
     internal GameObject instigator;
     private TrailRenderer trail;
-    private void Start()
+    private void OnEnable()
     {
         trail = GetComponent<TrailRenderer>();
         initialAttackPowerCoef = attackPower;
@@ -39,7 +39,7 @@ public class CanonBallHandler : MonoBehaviour
 
         if (other.transform.TryGetComponent<IDamagable>(out IDamagable d) && other.gameObject != instigator)
         {
-            Instantiate(HitEffect, other.ClosestPointOnBounds(transform.position), Quaternion.LookRotation(other.transform.forward));
+            Spawner.Spawn(HitEffect, other.ClosestPointOnBounds(transform.position), Quaternion.LookRotation(other.transform.forward));
             d.TakeDamage(gameObject, attackPower * attackPowerCoefficent, canonType, other.transform.position, (transform.position - other.transform.position).normalized);
             GetDestroyed();
         }
@@ -50,15 +50,15 @@ public class CanonBallHandler : MonoBehaviour
             if (other.CompareTag("Region"))
                 return;
 
-            Instantiate(HitEffect, other.ClosestPointOnBounds(transform.position), Quaternion.LookRotation(other.transform.forward));
+            Spawner.Spawn(HitEffect, other.ClosestPointOnBounds(transform.position), Quaternion.LookRotation(other.transform.forward));
             GetDestroyed();
         }
     }
 
     public void GetDestroyed()
     {
-        Instantiate(HitEffect, transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Spawner.Spawn(HitEffect, transform.position, Quaternion.identity);
+        Spawner.instance.Despawn(gameObject);
     }
 
     public IEnumerator DisableTrail()
