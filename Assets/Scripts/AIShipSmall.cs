@@ -10,14 +10,9 @@ using UnityEngine.AI;
 public class AIShipSmall : AIShipBase, IDamagable
 {
     public float spreadRadius = 0.5f;
-    private void Awake()
+    public override void Awake()
     {
-        
-        agent = GetComponent<NavMeshAgent>();
-        agentGraph = GetComponent<BehaviorGraphAgent>();
-        blackboard = agentGraph.BlackboardReference.Blackboard;
-        
-        audioHandler = GetComponent<AudioHandler>();
+        base.Awake();
     }
 
     void Start()

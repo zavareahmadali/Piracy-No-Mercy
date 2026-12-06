@@ -262,7 +262,7 @@ MonoBehaviour:
   - rid: 4640647664780706016
   - rid: 4640647664780706305
   - rid: 4640647685635047601
-  m_VersionTimestamp: 639311518138206506
+  m_VersionTimestamp: 639320946041898010
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -6582406059703918237}
   m_RuntimeGraph: {fileID: 9209484898413065143}
@@ -1269,8 +1269,8 @@ MonoBehaviour:
           rid: 4640647664780705797
         BlackboardGroupReferences: []
         Root:
-          rid: 4640647709601562787
-        m_VersionTimestamp: 639311518138206506
+          rid: 6133365153906032966
+        m_VersionTimestamp: 639320946041898010
     - rid: 4640647664780705797
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -1362,7 +1362,7 @@ MonoBehaviour:
           m_Value1: 14601354722170447929
         Name: CanonAccuracy
         m_Value: 0.7
-    - rid: 4640647709601562787
+    - rid: 6133365153906032966
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -1373,10 +1373,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 4640647709601562788
+          rid: 6133365153906032967
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 4640647709601562788
+    - rid: 6133365153906032967
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -1385,12 +1385,12 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562787
+          rid: 6133365153906032966
         m_Children:
-        - rid: 4640647709601562789
-        - rid: 4640647709601562790
+        - rid: 6133365153906032968
+        - rid: 6133365153906032969
         m_RegisteredObservers: []
-    - rid: 4640647709601562789
+    - rid: 6133365153906032968
       type: {class: StateSetterAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -1399,7 +1399,7 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562788
+          rid: 6133365153906032967
         State:
           rid: 4640647685635047679
         Agent:
@@ -1410,7 +1410,7 @@ MonoBehaviour:
           rid: 4640647685635047681
         MaxDetectionRange:
           rid: 4640647685635047682
-    - rid: 4640647709601562790
+    - rid: 6133365153906032969
       type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -1419,14 +1419,14 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562788
+          rid: 6133365153906032967
         m_Children:
-        - rid: 4640647709601562791
-        - rid: 4640647709601562792
+        - rid: 6133365153906032970
+        - rid: 6133365153906032971
         m_RegisteredObservers: []
         EnumVariable:
           rid: 4640647685635047679
-    - rid: 4640647709601562791
+    - rid: 6133365153906032970
       type: {class: SimpleNavigateAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -1435,14 +1435,14 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562790
+          rid: 6133365153906032969
         Target1:
           rid: 4640647685635047678
         Target2:
-          rid: 4640647709601562793
+          rid: 6133365153906032972
         Distance:
           rid: 4640647685635047681
-    - rid: 4640647709601562792
+    - rid: 6133365153906032971
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -1451,12 +1451,12 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562790
+          rid: 6133365153906032969
         m_Children:
-        - rid: 4640647709601562794
-        - rid: 4640647709601562795
+        - rid: 6133365153906032973
+        - rid: 6133365153906032974
         m_RegisteredObservers: []
-    - rid: 4640647709601562793
+    - rid: 6133365153906032972
       type: {class: 'ComponentToGameObjectBlackboardVariable`1[[ShipMovementHandler, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1466,7 +1466,7 @@ MonoBehaviour:
         m_Value: {fileID: 0}
         m_LinkedVariable:
           rid: 4640647685635047680
-    - rid: 4640647709601562794
+    - rid: 6133365153906032973
       type: {class: RotateTowardsPlayerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -1475,16 +1475,16 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562792
+          rid: 6133365153906032971
         Agent:
-          rid: 4640647709601562796
+          rid: 6133365153906032975
         Player:
-          rid: 4640647709601562797
+          rid: 6133365153906032976
         RSpeed:
           rid: 4640647685635047685
         CanonAccuracy:
           rid: 4640647685635047686
-    - rid: 4640647709601562795
+    - rid: 6133365153906032974
       type: {class: CooldownModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -1493,12 +1493,12 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562792
+          rid: 6133365153906032971
         m_Child:
-          rid: 4640647709601562798
+          rid: 6133365153906032977
         Duration:
           rid: 4640647685635047683
-    - rid: 4640647709601562796
+    - rid: 6133365153906032975
       type: {class: 'GameObjectToComponentBlackboardVariable`1[[UnityEngine.Rigidbody, UnityEngine.PhysicsModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1508,7 +1508,7 @@ MonoBehaviour:
         m_Value: {fileID: 0}
         m_LinkedVariable:
           rid: 4640647685635047678
-    - rid: 4640647709601562797
+    - rid: 6133365153906032976
       type: {class: 'ComponentToGameObjectBlackboardVariable`1[[ShipMovementHandler, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1518,7 +1518,7 @@ MonoBehaviour:
         m_Value: {fileID: 0}
         m_LinkedVariable:
           rid: 4640647685635047680
-    - rid: 4640647709601562798
+    - rid: 6133365153906032977
       type: {class: AiShipAttackAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -1527,16 +1527,16 @@ MonoBehaviour:
         Graph:
           rid: 4640647664780705796
         m_Parent:
-          rid: 4640647709601562795
+          rid: 6133365153906032974
         Agent:
-          rid: 4640647709601562799
+          rid: 6133365153906032978
         Player:
           rid: 4640647685635047680
         RotSpeed:
           rid: 4640647685635047685
         CanonAccuracy:
           rid: 4640647685635047686
-    - rid: 4640647709601562799
+    - rid: 6133365153906032978
       type: {class: 'GameObjectToComponentBlackboardVariable`1[[AIShipBase, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:

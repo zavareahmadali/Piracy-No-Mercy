@@ -99,6 +99,16 @@ public class AIShipBase : NPCShipBase
 
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+
+        if (other.gameObject.TryGetComponent<MineHandler>(out MineHandler mine))
+        {
+            if (mine != null)
+                mine.OnExplode();
+        }
+    }
+
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;

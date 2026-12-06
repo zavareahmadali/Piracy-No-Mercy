@@ -42,7 +42,7 @@ public class NPCShipBase : MonoBehaviour
         FireCanons(targetPosition);
     }
 
-    internal void FireCanons(Vector3 targetPosition)
+    public virtual void FireCanons(Vector3 targetPosition)
     {
         Vector3 direction = (targetPosition - transform.position).normalized;
 
@@ -54,17 +54,13 @@ public class NPCShipBase : MonoBehaviour
         audioHandler.PlaySFX(SFXType.Shoot);
     }
 
-    internal void CreateAndInitializeCanonBall()
+    public virtual void CreateAndInitializeCanonBall()
     {
         GameObject canonBall = Instantiate(CanonBall, ForwardCanonTransform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f)), Quaternion.identity);
         canonBall.GetComponent<Rigidbody>().AddForce(ForwardCanonTransform.forward * FireForce);
         canonBall.GetComponent<CanonBallHandler>().Initialize(transform.root.gameObject, 0);
     }
 
-    internal void MoveTo(Vector3 targetPosition)
-    {
-        agent.SetDestination(targetPosition);
-    }
 
     internal bool HasReachedDestination()
     {
