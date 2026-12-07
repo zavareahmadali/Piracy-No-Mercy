@@ -8,6 +8,7 @@ public class PlayerLootHandler : MonoBehaviour
 {
     public int goldAmount;
     [SerializeField] public Dictionary<ShipMovementHandler.CanonType, int> canonBallInventory;
+    [SerializeField] private GameObject helperShip;
     public static Action<int> OnGoldAdded;
     public IndicatorHandler indicatorHandler;
     public Transform LootSpawnPosition;
@@ -69,8 +70,9 @@ public class PlayerLootHandler : MonoBehaviour
                     PlayerHPHandler.Heal(loot.amount);
                     break;
 
-                case LootHandler.LootType.Item:
-                    // Handle item loot
+                case LootHandler.LootType.HelperShip:
+                    Vector3 spawnPosition = transform.position + new Vector3(UnityEngine.Random.onUnitCircle.x * 2f, 0, UnityEngine.Random.onUnitCircle.y * 2f);
+                    Instantiate(helperShip, spawnPosition, Quaternion.identity);
                     break;
 
                 case LootHandler.LootType.NormalCanonBall:

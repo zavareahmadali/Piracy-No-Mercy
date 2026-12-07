@@ -17,11 +17,14 @@ public class IndicatorHandler : MonoBehaviour
 
     public void Initialize (LootHandler.LootType type, string text)
     {
-        visual.sprite = indicatorSprites[type];
+        if (indicatorSprites.ContainsKey(type))
+        {
+            visual.sprite = indicatorSprites[type]; 
+        }
         if (indicatorText != null)
         {
             indicatorText.text = text;
         }
-        Destroy(gameObject, 2f); // Destroy the indicator after 2 seconds
+        Destroy(gameObject, 2f); 
     }
 }

@@ -13,7 +13,7 @@ public class LootHandler : MonoBehaviour
     {
         Gold,
         XP,
-        Item,
+        HelperShip,
         HP,
         NormalCanonBall,
         FireCanonBall,

@@ -12,21 +12,21 @@ public class HPHandler : MonoBehaviour
     private bool isDead = false;
     private float hpratio;
     public Action<float> OnHPChanged;
-    private AIShipBase aiShipHandler;
+    private NPCShipBase npcShipHandler;
     void Start()
     {
         isDead = false;
         CurrentHP = MaxHP;
         hpratio = CurrentHP / MaxHP;
-        aiShipHandler = transform.GetComponent<AIShipBase>();
-        aiShipHandler.TakeDamageAction += TakeDamage;
+        npcShipHandler = transform.GetComponent<NPCShipBase>();
+        npcShipHandler.TakeDamageAction += TakeDamage;
         //XPHandler.OnLevelUpdatedInfo += OnLevelUpdatedInfo;
         UpdateHPBar();
     }
     private void UpdateHPBar()
     {
         hpratio = (float)CurrentHP / MaxHP;
-        if (aiShipHandler.GetType() == typeof(AIShipBig))
+        if (npcShipHandler.GetType() == typeof(AIShipBig))
         {
             OnHPChanged?.Invoke(hpratio);
         }

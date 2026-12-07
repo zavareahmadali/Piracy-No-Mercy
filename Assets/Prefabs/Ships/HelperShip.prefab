@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4971318101950274896}
   - component: {fileID: 5741293737614832048}
   - component: {fileID: 8951816977398264150}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Image (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 441341574330049896}
   - component: {fileID: 662076190454909234}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: ShootpointFront (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 4559395644917274133}
   - component: {fileID: 2964277402527227830}
   - component: {fileID: 1712372782837369962}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 7039701933536663938}
   - component: {fileID: 1862043002882765651}
   - component: {fileID: 3371839110244837596}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -340,7 +340,7 @@ GameObject:
   - component: {fileID: 3778223828672742444}
   - component: {fileID: 1574674630418926108}
   - component: {fileID: 4127753634718688749}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: HelperShip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -354,7 +354,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8342842781429382401}
-  m_LocalRotation: {x: -0, y: -0.7817022, z: -0, w: 0.6236518}
+  m_LocalRotation: {x: 0, y: -0.78170013, z: 0, w: 0.62365454}
   m_LocalPosition: {x: 0, y: 0, z: 91.7}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
@@ -395,8 +395,8 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
   m_Constraints: 84
   m_CollisionDetection: 1
 --- !u!64 &2280422083502337168
@@ -433,7 +433,7 @@ NavMeshAgent:
   m_Radius: 5.5
   m_Speed: 7.5
   m_Acceleration: 4
-  avoidancePriority: 50
+  avoidancePriority: 60
   m_AngularSpeed: 75
   m_StoppingDistance: 15
   m_AutoTraverseOffMeshLink: 1
@@ -455,11 +455,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 9209484898413065143, guid: c930ff8ca5dad474584a31ac352db171, type: 2}
+  m_Graph: {fileID: 9209484898413065143, guid: 88c9be20b2ae1ea43aaf01c9210e02b3, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 2086970060397347069
   - rid: 4640647685635047515
   - rid: 4640647685635047517
+  - rid: 6133365153906033559
   m_OriginalGraph: {fileID: 9209484898413065143, guid: c930ff8ca5dad474584a31ac352db171, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -490,6 +491,14 @@ MonoBehaviour:
           m_Value1: 11157216339031568715
         Name: RSpeed
         m_Value: 5
+    - rid: 6133365153906033559
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12579155103634658957
+          m_Value1: 17891898667676671236
+        Name: EnemyTag
+        m_Value: Enemy
 --- !u!114 &8977832741363433904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -766,7 +775,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HelperShipBase
   CanonBall: {fileID: 9001006692184500507, guid: f3bba8ddc1af30240970ce3b237aed64, type: 3}
   ForwardCanonTransform: {fileID: 441341574330049896}
-  FireForce: 2500
+  FireForce: 1500
   ExplosionPrefab: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
 --- !u!1 &8569429668797399492
 GameObject:
@@ -779,7 +788,7 @@ GameObject:
   - component: {fileID: 9155299469833125929}
   - component: {fileID: 8363542457483126826}
   - component: {fileID: 1472536320218652119}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}

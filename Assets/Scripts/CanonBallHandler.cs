@@ -35,7 +35,8 @@ public class CanonBallHandler : MonoBehaviour
             return;
         if (other.transform.CompareTag(instigator.transform.tag))
             return;
-        
+        if (other.transform.CompareTag("Player") && this.transform.CompareTag("PlayerMade"))
+            return;
 
         if (other.transform.TryGetComponent<IDamagable>(out IDamagable d) && other.gameObject != instigator)
         {

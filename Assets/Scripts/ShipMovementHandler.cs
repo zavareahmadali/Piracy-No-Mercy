@@ -100,15 +100,7 @@ public class ShipMovementHandler : MonoBehaviour, IDamagable
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent<CanonBallHandler>(out CanonBallHandler c))
-        {
-            if (c.instigator != this.gameObject)
-            {
-                TakeDamage(c.gameObject, c.attackPower, c.canonType, other.transform.position, other.transform.position - transform.position);
-                c.GetDestroyed();
-            }
-        }
-        else if (other.transform.TryGetComponent<IDamagable>(out IDamagable d))
+        if (other.transform.TryGetComponent<IDamagable>(out IDamagable d))
         {
             d.TakeDamage(gameObject, 100, CanonType.Normal, other.transform.position, (transform.position - other.transform.position).normalized);
         }
